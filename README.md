@@ -1,6 +1,6 @@
 # Optimizador de notoriedad · CIRENTIS
 
-Herramienta web gratuita para repartir un presupuesto entre medios y conseguir el máximo recuerdo publicitario. **Versión 0.3: sectores banca y seguros, modelos con suelo (percentil 10).**
+Herramienta web gratuita para repartir un presupuesto entre medios y conseguir el máximo recuerdo publicitario. **Versión 0.4: sectores banca y seguros, modelos con suelo (percentil 10). Selector de sector en todas las pestañas, ROI y explicación de las curvas.**
 
 Todo se calcula en el navegador: los datos que se introducen no se envían ni se guardan.
 
