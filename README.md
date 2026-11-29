@@ -11,7 +11,8 @@ Todo se calcula en el navegador: los datos que se introducen no se envían ni se
 | `index.html` | La aplicación (el sector se elige en la propia página o con `?sector=banca` / `?sector=seguros`) |
 | `datos_banca.js` | Curvas de respuesta por medio del sector banca |
 | `datos_seguros.js` | Curvas de respuesta por medio del sector seguros |
-| `cirentis.png` | El logo |
+| `cirentis.png` | El logo (cabecera y pie) |
+| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Icono de la pestaña: curva de respuesta con el punto óptimo |
 
 ## Cómo funciona
 
