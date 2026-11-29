@@ -17,10 +17,12 @@ window.SECTORES.banca = {
  "una_marca": "un banco",
  "activos": [
   "TV",
+  "Exterior",
   "Radio",
-  "Diarios"
+  "Diarios",
+  "Digital"
  ],
- "aviso": "Exterior y digital son curvas débiles: su curva semanal no ajusta y no están activadas por defecto.",
+ "aviso": "Exterior y digital son curvas débiles: orientativas, pero entran en el cálculo por defecto. Puedes quitarlas.",
  "limites": [
   "TV, radio y diarios tienen curva fiable. Exterior y digital son débiles: el efecto es significativo, pero su curva semanal no ajusta (R² < 0).",
   "Digital: IOPE lo mide agregado e InfoAdex no recoge search.",
@@ -69,7 +71,7 @@ window.SECTORES.banca = {
    "p": 1.620595726472789e-21,
    "r2w": 0.1384906596076911,
    "inv_sector_M": 3.6171986000000005,
-   "activo": false,
+   "activo": true,
    "panel": {
     "B": 0.28560209300069694,
     "A": 0.4625738112691399,
@@ -181,7 +183,7 @@ window.SECTORES.banca = {
    "p": 2.432024369652515e-32,
    "r2w": 0.1122603270847015,
    "inv_sector_M": 71.556829,
-   "activo": false,
+   "activo": true,
    "panel": {
     "B": 1.7864114963609423,
     "A": 0.9409479517949638,

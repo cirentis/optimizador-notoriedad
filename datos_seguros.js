@@ -22,10 +22,11 @@ window.SECTORES.seguros = {
  "una_marca": "una aseguradora",
  "activos": [
   "TV",
+  "Exterior",
   "Radio",
   "Digital"
  ],
- "aviso": "En seguros solo la curva de TV es fiable. Radio, digital y exterior son curvas débiles: el efecto es significativo en el sector, pero explica poco de los cambios de cada aseguradora. Exterior no está activado por defecto: su curva es casi plana.",
+ "aviso": "En seguros solo la curva de TV es fiable. Radio, digital y exterior son curvas débiles: el efecto es significativo en el sector, pero explica poco de los cambios de cada aseguradora. Entran en el cálculo por defecto, pero son orientativas.",
  "limites": [
   "Solo TV tiene curva fiable (R² dentro 0,39). Radio, digital y exterior son débiles (R² dentro entre 0,01 y 0,02): úsalas como orientación.",
   "Exterior: la curva es casi plana (techo 1,5 pts, el 80 % con 1,4 k€ a la semana), así que es casi un aporte fijo si se activa.",
@@ -74,7 +75,7 @@ window.SECTORES.seguros = {
    "p": 1.564182777744313e-12,
    "r2w": 0.01944335630801425,
    "inv_sector_M": 2.87890885,
-   "activo": false,
+   "activo": true,
    "panel": {
     "B": 0.3136022,
     "A": 0.4004541143931335,
