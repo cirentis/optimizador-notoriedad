@@ -222,7 +222,7 @@ footer .barra{font-size:12.5px;color:var(--gris)}
 </section>
 </main>
 
-<footer><div class="barra"><img src="cirentis.png" alt="CIRENTIS" style="height:18px"><span>Optimizador de notoriedad · v0.5 · Sector <span class="xSectorMin"></span> · Datos generados el <span id="fgen"></span>. Los datos que introduces no se guardan: todo se calcula en tu navegador.</span></div></footer>
+<footer><div class="barra"><img src="cirentis.png" alt="CIRENTIS" style="height:18px"><span>Optimizador de notoriedad · v0.6 · Sector <span class="xSectorMin"></span> · Datos generados el <span id="fgen"></span>. Los datos que introduces no se guardan: todo se calcula en tu navegador.</span></div></footer>
 
 <script>
 const QS = new URLSearchParams(location.search);
@@ -393,9 +393,10 @@ function simCalc(){
 
 // ---------- curvas
 function pintaCurvas(){
-  const ms = MEDIOS, xmax = Math.ceil(Math.max(...ms.filter(m => m.curva === "Sí").map(m => par(m).x80)) * 1.1 / 50) * 50;
+  const ms = MEDIOS, hasta = m => par(m).xmax || par(m).x80 * 1.1;   // cada curva, hasta la mayor inversión semanal observada
+  const xmax = Math.ceil(Math.max(...ms.map(hasta)) / 50) * 50;
   const ds = [];
-  ms.forEach(m => { const pts = []; for (let i = 0; i <= 120; i++){ const xx = xmax * i / 120; pts.push({x:xx, y:f(m, xx)}); }
+  ms.forEach(m => { const pts = [], xm = hasta(m); for (let i = 0; i <= 120; i++){ const xx = xm * i / 120; pts.push({x:xx, y:f(m, xx)}); }
     ds.push({label:m.medio + (m.curva === "Débil" ? " (débil)" : ""), data:pts, borderColor:COL[m.medio], borderWidth:m.curva === "Débil" ? 1.5 : 3, borderDash:m.curva === "Débil" ? [5, 4] : [], pointRadius:0, showLine:true, tension:.3}); });
   ms.forEach(m => ds.push({label:m.medio + " · media del sector", data:[{x:m.xm, y:f(m, m.xm)}], backgroundColor:COL[m.medio], borderColor:"#241F3D", pointRadius:6, showLine:false}));
   chart("gCurvas", {type:"scatter", data:{datasets:ds}, options:{maintainAspectRatio:false,
@@ -404,7 +405,7 @@ function pintaCurvas(){
   const fia = ms.filter(m => m.curva === "Sí").map(m => m.medio), deb = ms.filter(m => m.curva !== "Sí").map(m => m.medio.toLowerCase());
   const lista = a => a.length > 1 ? a.slice(0, -1).join(", ") + " y " + a.at(-1) : (a[0] || "");
   document.getElementById("explica").innerHTML = [
-    `<b>Cada línea es un medio.</b> Muestra cuántos puntos de recuerdo publicitario aporta según lo que se invierte en él cada semana, de forma sostenida.`,
+    `<b>Cada línea es un medio.</b> Muestra cuántos puntos de recuerdo publicitario aporta según lo que se invierte en él cada semana, de forma sostenida. Llega hasta la mayor inversión semanal observada en ese medio: más allá no hay datos.`,
     `<b>Primero sube y luego se aplana.</b> Con poca inversión el efecto apenas se nota; después crece deprisa y, a partir de la inflexión, cada euro adicional rinde menos hasta acercarse al techo.`,
     `<b>El punto</b> marca lo que invierte de media ${D.una_marca} del sector en ese medio. Si está en la parte plana, invertir más rinde poco; si está en la subida, hay recorrido.`,
     `<b>Línea continua:</b> curva fiable (${lista(fia)}).` + (deb.length ? ` <b>Discontinua:</b> curva débil, solo orientativa (${lista(deb)}).` : ""),
