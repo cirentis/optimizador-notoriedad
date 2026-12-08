@@ -216,5 +216,9 @@ window.SECTORES.energia = {
    },
    "xm": 122.92154511420455
   }
- ]
+ ],
+ "pres_ref": 2400000.0,
+ "pres_ref_sem": 12,
+ "pres_ref_semanal_k": 199.8,
+ "pres_ref_marcas": 8
 };

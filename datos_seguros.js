@@ -197,5 +197,9 @@ window.SECTORES.seguros = {
    },
    "xm": 41.865242768726205
   }
- ]
+ ],
+ "pres_ref": 2000000.0,
+ "pres_ref_sem": 12,
+ "pres_ref_semanal_k": 168.4,
+ "pres_ref_marcas": 12
 };

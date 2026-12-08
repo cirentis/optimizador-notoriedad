@@ -1,6 +1,6 @@
 # Optimizador de notoriedad · CIRENTIS
 
-Herramienta web gratuita para repartir un presupuesto entre medios y conseguir el máximo recuerdo publicitario. **Versión 0.7: sectores banca, seguros, automoción, teleco y energía, modelos con suelo (percentil 10). Máximo por medio = mayor inversión semanal observada, mínimo por defecto la mitad del peso habitual, concentración en semanas de campaña y tabla de inversión necesaria para cada nivel de recuerdo.**
+Herramienta web gratuita para repartir un presupuesto entre medios y conseguir el máximo recuerdo publicitario. **Versión 0.7: sectores banca, seguros, automoción, teleco y energía, modelos con suelo (percentil 10). Máximo por medio = mayor inversión semanal observada, mínimo por defecto la mitad del peso habitual, presupuesto de partida = lo que invierte una marca media del sector en 12 semanas, concentración en semanas de campaña y tabla de inversión necesaria para cada nivel de recuerdo.**
 
 Todo se calcula en el navegador: los datos que se introducen no se envían ni se guardan.
 
@@ -28,3 +28,6 @@ Todo se calcula en el navegador: los datos que se introducen no se envían ni se
 - **Cuánto invertir:** el optimizador se repite con presupuestos crecientes y se lee el presupuesto necesario para cada nivel de recuerdo, con el mix recomendado y con el del sector.
 
 © CIRENTIS
+
+## Presupuesto de partida
+Cada sector arranca con lo que invierte una marca media del sector en 12 semanas: inversión total de sus marcas (InfoAdex; TV = GRP × coste por GRP, ene-25 a mar-26) ÷ número de marcas, pasada a semanas y redondeada a 0,1 M€. Banca 4,3 M€, teleco 2,7, automoción 2,5, energía 2,4 y seguros 2,0. Lo calcula `opt_presref.py` (o `opt_datos.py` con el `sector.pkl` como quinto argumento) y va en `pres_ref` de cada `datos_<sector>.js`. Al cambiar de sector se carga la referencia del nuevo sector.

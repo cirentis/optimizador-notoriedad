@@ -127,7 +127,7 @@ footer .barra{font-size:12.5px;color:var(--gris)}
     <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn claro" onclick="optimizarSector('banca')">Optimizar banca</button><button class="btn claro" onclick="optimizarSector('seguros')">Optimizar seguros</button><button class="btn claro" onclick="optimizarSector('automocion')">Optimizar automoción</button><button class="btn claro" onclick="optimizarSector('teleco')">Optimizar teleco</button><button class="btn claro" onclick="optimizarSector('energia')">Optimizar energía</button></div>
   </div>
   <div class="rejilla r3">
-    <div class="tarjeta borde-v"><div class="paso">1 · Qué hace</div><h3>Reparte el presupuesto</h3><p>Indica el presupuesto y las semanas de campaña. La herramienta busca el reparto entre medios que da más puntos de recuerdo publicitario, lo compara con el mix habitual del sector y te dice cuánto invertir para cada nivel de recuerdo.</p></div>
+    <div class="tarjeta borde-v"><div class="paso">1 · Qué hace</div><h3>Reparte el presupuesto</h3><p>Indica el presupuesto y las semanas de campaña (de partida, lo que invierte una marca media del sector en 12 semanas). La herramienta busca el reparto entre medios que da más puntos de recuerdo publicitario, lo compara con el mix habitual del sector y te dice cuánto invertir para cada nivel de recuerdo.</p></div>
     <div class="tarjeta borde-v"><div class="paso">2 · De dónde sale</div><h3>Curvas de sector <span class="xSectorMin"></span></h3><p>Una curva por medio, estimada con <span class="xMarcasTxt"></span>: notoriedad por medio (IOPE), inversión (InfoAdex) y GRP de TV (Kantar). Cada curva tiene un techo: a partir de cierto nivel, cada euro rinde menos.</p></div>
     <div class="tarjeta borde-v"><div class="paso">3 · Cómo se usa</div><h3>Optimiza, simula y compara</h3><p>Pide el mix recomendado, prueba tu propio reparto en el simulador y mira las curvas de cada medio. También indica cuántas semanas tarda cada medio en dar el 80 % de su efecto, porque la notoriedad se acumula.</p></div>
   </div>
@@ -143,6 +143,7 @@ footer .barra{font-size:12.5px;color:var(--gris)}
       <label class="campo" for="sem">Semanas de campaña <small>(1 a 52)</small></label>
       <input type="number" id="sem" min="1" max="52" step="1" value="12">
       <div class="nota" id="semanal"></div>
+      <div class="nota" id="presRef"></div>
       <label class="campo">Medios</label>
       <div class="chips" id="chips"></div>
       <label class="campo">Curvas</label>
@@ -247,9 +248,11 @@ footer .barra{font-size:12.5px;color:var(--gris)}
 <script>
 const QS = new URLSearchParams(location.search);
 const SEC = window.SECTORES[QS.get("sector")] ? QS.get("sector") : "banca";
+const D = window.SECTORES[SEC];
+// Presupuesto de partida: el de la URL o, si no hay, el de referencia del sector (lo que invierte una marca media en 12 semanas)
+if (D.pres_ref > 0) { document.getElementById("pres").value = D.pres_ref; document.getElementById("sem").value = D.pres_ref_sem || 12; }
 if (+QS.get("pres") > 0) document.getElementById("pres").value = +QS.get("pres");
 if (+QS.get("sem") > 0) document.getElementById("sem").value = +QS.get("sem");
-const D = window.SECTORES[SEC];
 const COL = {TV:"#6730FB", Radio:"#E6B800", Diarios:"#F48EEF", Exterior:"#00BF9E", Digital:"#00B9FE", Revistas:"#9C1B32"};
 const MEDIOS = D.medios.filter(m => m.curva !== "No" && m.panel);
 const ST = {curva:"panel", act:new Set(MEDIOS.filter(m => m.activo ?? m.curva === "Sí").map(m => m.medio)), lim:{}, sim:null,
@@ -269,12 +272,14 @@ document.getElementById("xLimites").innerHTML = [`Es la respuesta de un${D.marca
   "Fuera de TV, la inversión semanal es el mes repartido entre sus semanas.", ...D.limites, "No incluye efectos de creatividad, sinergias entre medios ni competencia."].map(t => `<li>${t}</li>`).join("");
 document.querySelectorAll(".segSector button").forEach(b => { b.classList.toggle("on", b.dataset.v === SEC);
   b.onclick = () => { if (b.dataset.v === SEC) return;
-    const q = new URLSearchParams({sector:b.dataset.v, pres:document.getElementById("pres").value, sem:document.getElementById("sem").value, max:ST.maxModo, min:ST.minModo, flight:ST.flight ? 1 : 0});
+    const q = new URLSearchParams({sector:b.dataset.v, max:ST.maxModo, min:ST.minModo, flight:ST.flight ? 1 : 0});   // el presupuesto, el de referencia del nuevo sector
     location.href = "?" + q + (location.hash || ""); }; });
 function optimizarSector(v){ if (v === SEC) return ir("optimizador");
-  const q = new URLSearchParams({sector:v, pres:document.getElementById("pres").value, sem:document.getElementById("sem").value, max:ST.maxModo, min:ST.minModo, flight:ST.flight ? 1 : 0});
+  const q = new URLSearchParams({sector:v, max:ST.maxModo, min:ST.minModo, flight:ST.flight ? 1 : 0});
   location.href = "?" + q + "#optimizador"; }
 document.title = `Optimizador de notoriedad · ${D.sector} · CIRENTIS`;
+if (D.pres_ref > 0) document.getElementById("presRef").innerHTML = `Referencia: lo que invierte una marca media de ${D.sector.toLowerCase()} en ${D.pres_ref_sem || 12} semanas, ${nf(D.pres_ref / 1e6, 1)} M€ (InfoAdex, ene-25 a mar-26). <a href="#" id="usarRef">Volver a la referencia</a>`;
+document.getElementById("usarRef")?.addEventListener("click", e => { e.preventDefault(); document.getElementById("pres").value = D.pres_ref; document.getElementById("sem").value = D.pres_ref_sem || 12; calcula(); });
 
 // ---------- navegación
 function ir(t){ document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
