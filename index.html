@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Optimizador de notoriedad · CIRENTIS</title>
-<meta name="description" content="Optimizador del mix de medios frente a la notoriedad publicitaria. Sectores banca y seguros. CIRENTIS.">
+<meta name="description" content="Optimizador del mix de medios frente a la notoriedad publicitaria. Sectores banca, seguros y automoción. CIRENTIS.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="datos_banca.js"></script>
 <script src="datos_seguros.js"></script>
+<script src="datos_automocion.js"></script>
 <style>
 :root{
   --violeta:#6730FB; --violeta-2:#8A5CFF; --violeta-suave:#F1ECFF; --naranja:#FF6600; --verde:#00BF9E;
@@ -30,7 +31,7 @@ header{background:var(--blanco);border-bottom:1px solid var(--linea);position:st
 nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav button{font-family:var(--sans);font-size:14px;font-weight:600;border:0;background:none;color:var(--gris);padding:9px 12px;border-bottom:3px solid transparent;cursor:pointer}
 nav button.on{color:var(--violeta);border-bottom-color:var(--violeta)}
-.hdrSector{width:190px}
+.hdrSector{width:300px}
 .resumen{background:var(--violeta-suave);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
 .curvas-g{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:18px;align-items:start}
 .graf.cuad{height:470px}
@@ -92,6 +93,9 @@ tr.total td{font-weight:700;border-top:2px solid var(--tinta)}
 footer{border-top:1px solid var(--linea);background:#fff}
 footer .barra{font-size:12.5px;color:var(--gris)}
 .oculto{display:none}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:14px;cursor:pointer}
+.chk input{margin-top:3px;accent-color:var(--violeta)}
+.seg.s3 button{font-size:11.5px;padding:7px 3px}
 @media (max-width:980px){.opt,.curvas-g{grid-template-columns:minmax(0,1fr)}.graf.cuad{height:380px}.panel{position:static}.r3,.r4{grid-template-columns:1fr 1fr}.r2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.r3,.r4{grid-template-columns:minmax(0,1fr)}.hero{padding:24px 18px}.hero h1{font-size:26px}nav{margin-left:0}main{padding:16px}}
 </style>
@@ -108,7 +112,7 @@ footer .barra{font-size:12.5px;color:var(--gris)}
       <button data-t="curvas">Curvas</button>
       <button data-t="metodo">Método y fuentes</button>
     </nav>
-    <div class="seg segSector hdrSector" title="Sector"><button data-v="banca">Banca</button><button data-v="seguros">Seguros</button></div>
+    <div class="seg segSector hdrSector" title="Sector"><button data-v="banca">Banca</button><button data-v="seguros">Seguros</button><button data-v="automocion">Automoción</button></div>
   </div>
 </header>
 
@@ -117,11 +121,11 @@ footer .barra{font-size:12.5px;color:var(--gris)}
 <section class="tab on" id="t-inicio">
   <div class="hero">
     <h1>¿Cómo repartir el presupuesto entre medios para ganar más notoriedad?</h1>
-    <p>El optimizador de CIRENTIS reparte una inversión entre medios para conseguir el máximo recuerdo publicitario. Se apoya en curvas de respuesta estimadas con datos reales de cada sector: banca y seguros.</p>
-    <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn claro" onclick="optimizarSector('banca')">Optimizar banca</button><button class="btn claro" onclick="optimizarSector('seguros')">Optimizar seguros</button></div>
+    <p>El optimizador de CIRENTIS reparte una inversión entre medios para conseguir el máximo recuerdo publicitario. Se apoya en curvas de respuesta estimadas con datos reales de cada sector: banca, seguros y automoción.</p>
+    <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn claro" onclick="optimizarSector('banca')">Optimizar banca</button><button class="btn claro" onclick="optimizarSector('seguros')">Optimizar seguros</button><button class="btn claro" onclick="optimizarSector('automocion')">Optimizar automoción</button></div>
   </div>
   <div class="rejilla r3">
-    <div class="tarjeta borde-v"><div class="paso">1 · Qué hace</div><h3>Reparte el presupuesto</h3><p>Indica el presupuesto y las semanas de campaña. La herramienta busca el reparto entre medios que da más puntos de recuerdo publicitario y lo compara con el mix habitual del sector.</p></div>
+    <div class="tarjeta borde-v"><div class="paso">1 · Qué hace</div><h3>Reparte el presupuesto</h3><p>Indica el presupuesto y las semanas de campaña. La herramienta busca el reparto entre medios que da más puntos de recuerdo publicitario, lo compara con el mix habitual del sector y te dice cuánto invertir para cada nivel de recuerdo.</p></div>
     <div class="tarjeta borde-v"><div class="paso">2 · De dónde sale</div><h3>Curvas de sector <span class="xSectorMin"></span></h3><p>Una curva por medio, estimada con <span class="xMarcasTxt"></span>: notoriedad por medio (IOPE), inversión (InfoAdex) y GRP de TV (Kantar). Cada curva tiene un techo: a partir de cierto nivel, cada euro rinde menos.</p></div>
     <div class="tarjeta borde-v"><div class="paso">3 · Cómo se usa</div><h3>Optimiza, simula y compara</h3><p>Pide el mix recomendado, prueba tu propio reparto en el simulador y mira las curvas de cada medio. También indica cuántas semanas tarda cada medio en dar el 80 % de su efecto, porque la notoriedad se acumula.</p></div>
   </div>
@@ -142,10 +146,13 @@ footer .barra{font-size:12.5px;color:var(--gris)}
       <label class="campo">Curvas</label>
       <div class="seg" id="segCurva"><button data-v="panel" class="on">Todas las marcas</button><button data-v="bancos" class="xSeparado"></button></div>
       <div class="nota" id="curvaT"></div>
-      <label class="campo" for="fmax">Inversión máxima por medio <small>(× la media semanal del sector)</small></label>
-      <input type="range" id="fmax" min="1" max="6" step="0.5" value="3"><div class="nota" id="fmaxT"></div>
-      <label class="campo" for="fmin">Inversión mínima por medio <small>(× la media semanal del sector)</small></label>
-      <input type="range" id="fmin" min="0" max="1" step="0.1" value="0"><div class="nota" id="fminT"></div>
+      <label class="campo">Inversión máxima por medio <small>(por semana)</small></label>
+      <div class="seg" id="segMax"><button data-v="obs" class="on">La mayor observada</button><button data-v="fac">× la media del sector</button></div>
+      <div id="fmaxBox" class="oculto"><input type="range" id="fmax" min="1" max="6" step="0.5" value="3"></div><div class="nota" id="fmaxT"></div>
+      <label class="campo">Inversión mínima por medio</label>
+      <div class="seg s3" id="segMin"><button data-v="no">Sin mínimo</button><button data-v="mitad" class="on">Mitad de su peso habitual</button><button data-v="fac">× la media</button></div>
+      <div id="fminBox" class="oculto"><input type="range" id="fmin" min="0" max="1" step="0.1" value="0.5"></div><div class="nota" id="fminT"></div>
+      <label class="chk"><input type="checkbox" id="flight"><span><b>Concentrar en menos semanas cuando rinde más.</b> Si a un medio le toca poco por semana, la herramienta lo concentra en las semanas justas para que despegue.</span></label>
       <details>
         <summary>Límites a medida por medio (k€ por semana)</summary>
         <div class="nota">Mínimo y máximo de inversión semanal en cada medio. Si lo dejas vacío, se usan los factores de arriba.</div>
@@ -163,7 +170,15 @@ footer .barra{font-size:12.5px;color:var(--gris)}
       <div class="tarjeta" style="margin-top:18px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Detalle por medio</h3><button class="btn borde" onclick="descargar()">Descargar resultados (CSV)</button></div>
         <div style="overflow-x:auto;margin-top:10px"><table id="tabla"></table></div>
-        <div class="nota">Recuerdo: puntos de recuerdo publicitario (IOPE) que aporta cada medio a <span class="xUnaMedia"></span>, con la inversión semanal sostenida. Rendimiento marginal: puntos que daría añadir 10 k€ más a la semana en ese medio. Semanas para el 80 %: cuánto tarda el medio en acumular el 80 % de su efecto.</div>
+        <div class="nota" id="notaTabla"></div>
+      </div>
+      <div class="tarjeta" style="margin-top:18px">
+        <h3>¿Cuánto hay que invertir para ganar más recuerdo?</h3>
+        <div class="nota" style="margin-top:0" id="nivT"></div>
+        <div class="rejilla r2" style="margin-top:10px">
+          <div class="graf"><canvas id="gNiv"></canvas></div>
+          <div style="overflow-x:auto"><table id="tablaNiv"></table></div>
+        </div>
       </div>
     </div>
   </div>
@@ -212,7 +227,10 @@ footer .barra{font-size:12.5px;color:var(--gris)}
     <div class="tarjeta">
       <h3>Cómo optimiza</h3>
       <p>El presupuesto semanal (presupuesto ÷ semanas) se divide en 400 tramos. Una búsqueda exhaustiva por programación dinámica encuentra el reparto que maximiza la suma del recuerdo de los medios, dentro de los límites que fijes. Encuentra el mejor reparto aunque las curvas tengan forma de S.</p>
-      <p>El recuerdo de cada medio es el de su curva con la inversión semanal sostenida. Por defecto, ningún medio puede pasar de 3 veces la inversión media semanal del sector, para no salir del rango que han visto los datos. El factor se puede cambiar. La columna «semanas para el 80 %» indica cuánto tarda cada medio en acumular su efecto: en campañas cortas, los medios lentos rinden menos de lo que dice la curva.</p>
+      <p>El recuerdo de cada medio es el de su curva con la inversión semanal sostenida. Por defecto, ningún medio pasa de la mayor inversión semanal que ha hecho una marca del sector en él, para no salir del rango que han visto los datos. Por defecto, cada medio elegido recibe al menos la mitad de su peso en el mix habitual del sector, para evitar repartos extremos; se puede quitar o cambiar por un factor de la media.</p>
+      <p><b>Concentrar en menos semanas.</b> Las curvas tienen forma de S: con poca inversión semanal el medio apenas despega. Si a un medio le toca menos de B a la semana (el parámetro de su curva), rinde más poner B en una parte de las semanas y nada en el resto. El recuerdo medio es entonces (x / B) · e<sup>A − 1</sup>. Las semanas en campaña son una referencia, no un calendario.</p>
+      <p><b>Cuánto invertir.</b> El optimizador se repite con presupuestos de 0 al triple del indicado (sin pasar de la suma de los máximos) y se lee qué presupuesto hace falta para cada nivel de recuerdo, con el mix recomendado y con el del sector.</p>
+      <p>La columna «semanas para el 80 %» indica cuánto tarda cada medio en acumular su efecto: en campañas cortas, los medios lentos rinden menos de lo que dice la curva.</p>
       <h3 style="margin-top:14px">Fuentes</h3>
       <p>IOPE (notoriedad por medio y recuerdo publicitario) · InfoAdex (inversión por medio) · Kantar (GRP de TV). Marcas: <span id="xMarcas"></span>. Modelos de ene-2024 a mar-2026; curvas semanales de ene-2025 a mar-2026.</p>
       <h3 style="margin-top:14px">Limitaciones</h3>
@@ -222,7 +240,7 @@ footer .barra{font-size:12.5px;color:var(--gris)}
 </section>
 </main>
 
-<footer><div class="barra"><img src="cirentis.png" alt="CIRENTIS" style="height:18px"><span>Optimizador de notoriedad · v0.6 · Sector <span class="xSectorMin"></span> · Datos generados el <span id="fgen"></span>. Los datos que introduces no se guardan: todo se calcula en tu navegador.</span></div></footer>
+<footer><div class="barra"><img src="cirentis.png" alt="CIRENTIS" style="height:18px"><span>Optimizador de notoriedad · v0.7 · Sector <span class="xSectorMin"></span> · Datos generados el <span id="fgen"></span>. Los datos que introduces no se guardan: todo se calcula en tu navegador.</span></div></footer>
 
 <script>
 const QS = new URLSearchParams(location.search);
@@ -230,9 +248,11 @@ const SEC = window.SECTORES[QS.get("sector")] ? QS.get("sector") : "banca";
 if (+QS.get("pres") > 0) document.getElementById("pres").value = +QS.get("pres");
 if (+QS.get("sem") > 0) document.getElementById("sem").value = +QS.get("sem");
 const D = window.SECTORES[SEC];
-const COL = {TV:"#6730FB", Radio:"#E6B800", Diarios:"#F48EEF", Exterior:"#00BF9E", Digital:"#00B9FE"};
+const COL = {TV:"#6730FB", Radio:"#E6B800", Diarios:"#F48EEF", Exterior:"#00BF9E", Digital:"#00B9FE", Revistas:"#9C1B32"};
 const MEDIOS = D.medios.filter(m => m.curva !== "No" && m.panel);
-const ST = {curva:"panel", act:new Set(MEDIOS.filter(m => m.activo ?? m.curva === "Sí").map(m => m.medio)), lim:{}, sim:null};
+const ST = {curva:"panel", act:new Set(MEDIOS.filter(m => m.activo ?? m.curva === "Sí").map(m => m.medio)), lim:{}, sim:null,
+  maxModo:"obs", minModo:"mitad", flight:false, bwRef:0, actRef:[]};
+if (QS.get("max") === "fac") ST.maxModo = "fac"; if (["no", "mitad", "fac"].includes(QS.get("min"))) ST.minModo = QS.get("min"); if (QS.get("flight") === "1") ST.flight = true;
 const nf = (v, d=0) => (isFinite(v) ? v : 0).toLocaleString("es-ES", {minimumFractionDigits:d, maximumFractionDigits:d});
 const eur = v => nf(v) + " €";
 document.getElementById("fgen").textContent = D.generado;
@@ -247,10 +267,10 @@ document.getElementById("xLimites").innerHTML = [`Es la respuesta de un${D.marca
   "Fuera de TV, la inversión semanal es el mes repartido entre sus semanas.", ...D.limites, "No incluye efectos de creatividad, sinergias entre medios ni competencia."].map(t => `<li>${t}</li>`).join("");
 document.querySelectorAll(".segSector button").forEach(b => { b.classList.toggle("on", b.dataset.v === SEC);
   b.onclick = () => { if (b.dataset.v === SEC) return;
-    const q = new URLSearchParams({sector:b.dataset.v, pres:document.getElementById("pres").value, sem:document.getElementById("sem").value});
+    const q = new URLSearchParams({sector:b.dataset.v, pres:document.getElementById("pres").value, sem:document.getElementById("sem").value, max:ST.maxModo, min:ST.minModo, flight:ST.flight ? 1 : 0});
     location.href = "?" + q + (location.hash || ""); }; });
 function optimizarSector(v){ if (v === SEC) return ir("optimizador");
-  const q = new URLSearchParams({sector:v, pres:document.getElementById("pres").value, sem:document.getElementById("sem").value});
+  const q = new URLSearchParams({sector:v, pres:document.getElementById("pres").value, sem:document.getElementById("sem").value, max:ST.maxModo, min:ST.minModo, flight:ST.flight ? 1 : 0});
   location.href = "?" + q + "#optimizador"; }
 document.title = `Optimizador de notoriedad · ${D.sector} · CIRENTIS`;
 
@@ -264,13 +284,24 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => ir(b.data
 // ---------- modelo
 const par = m => m[ST.curva] || m.panel;
 const f = (m, x) => x <= 0 ? 0 : Math.exp(par(m).A - par(m).B / x);             // recuerdo con x k€/sem sostenidos
-const g = (m, x, W) => f(m, x);   // v0.1: recuerdo semanal con la inversión sostenida (lectura directa de la curva)
+// Semanas en campaña: por debajo de c = min(B, máximo del medio) rinde más invertir c en parte de las semanas y nada en el resto.
+// Es la envolvente cóncava de la curva: la recta desde el origen es tangente a la curva en x = B.
+const tope = m => Math.max(1e-9, Math.min(par(m).B, limites(m)[1]));
+const g = (m, x, W) => { if (!ST.flight || x <= 0) return f(m, x); const c = tope(m); return x < c ? x / c * f(m, c) : f(m, x); };
+const semAire = (m, x, W) => !ST.flight || x <= 0 ? (x > 0 ? W : 0) : (x < tope(m) ? W * x / tope(m) : W);
 const sem80 = m => Math.log(0.2) / Math.log(m.lw);   // semanas hasta el 80 % del efecto
 const fac = id => +document.getElementById(id).value;
+// Máximo por defecto: la mayor inversión semanal observada en el sector (hasta ahí llegan los datos).
+// Mínimo «mitad»: la mitad de lo que le tocaría con el mix habitual del sector, entre los medios elegidos.
 function limites(m){ const L = ST.lim[m.medio] || {};
-  return [L.min ?? fac("fmin") * m.xm, L.max ?? fac("fmax") * m.xm]; }
-function optimiza(bw, W, act){
-  const N = 400, h = bw / N, M = act.length;
+  const hi = ST.maxModo === "obs" ? (par(m).xmax || 3 * m.xm) : fac("fmax") * m.xm;
+  let lo = 0;
+  if (ST.minModo === "fac") lo = fac("fmin") * m.xm;
+  else if (ST.minModo === "mitad" && ST.bwRef > 0){ const s = ST.actRef.reduce((a, n) => a + n.xm, 0); lo = s > 0 ? 0.5 * ST.bwRef * m.xm / s : 0; }
+  return [L.min ?? Math.min(lo, hi), L.max ?? hi]; }
+function optimiza(bw, W, act, N = 400){
+  ST.bwRef = bw; ST.actRef = act;
+  const h = bw / N, M = act.length;
   const val = act.map(m => { const [lo, hi] = limites(m);
     return Array.from({length:N+1}, (_, k) => (k*h >= lo - 1e-9 && k*h <= hi + 1e-9) ? g(m, k*h, W) : -Infinity); });
   let best = val[0].slice(), arg = [val[0].map((_, k) => k)];
@@ -308,6 +339,10 @@ function curvaTxt(){ document.getElementById("curvaT").textContent = ST.curva ==
 curvaTxt();
 seg("segCurva", "curva");
 ["pres", "sem", "fmax", "fmin"].forEach(id => document.getElementById(id).oninput = () => { ST.sim = null; calcula(); });
+function segModo(id, key, box){ document.querySelectorAll(`#${id} button`).forEach(b => { b.classList.toggle("on", b.dataset.v === ST[key]);
+  b.onclick = () => { ST[key] = b.dataset.v; document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle("on", x === b)); ST.sim = null; calcula(); }; }); }
+segModo("segMax", "maxModo"); segModo("segMin", "minModo");
+const FL = document.getElementById("flight"); FL.checked = ST.flight; FL.onchange = () => { ST.flight = FL.checked; ST.sim = null; calcula(); };
 
 // ---------- gráficos
 Chart.defaults.font.family = 'Cambria, Georgia, serif'; Chart.defaults.color = "#241F3D";
@@ -319,12 +354,17 @@ function calcula(){
   const P = Math.max(0, +document.getElementById("pres").value || 0), W = Math.min(52, Math.max(1, Math.round(+document.getElementById("sem").value || 1)));
   const bw = P / W / 1000, act = MEDIOS.filter(m => ST.act.has(m.medio));
   document.getElementById("semanal").textContent = `Inversión semanal: ${nf(bw)} k€ durante ${W} semana${W > 1 ? "s" : ""}.`;
-  document.getElementById("fmaxT").textContent = `Hasta ${nf(fac("fmax"), 1)} veces lo que invierte de media ${D.una_marca} del sector. Evita salir del rango que han visto los datos.`;
-  document.getElementById("fminT").textContent = fac("fmin") > 0 ? `Al menos ${nf(fac("fmin"), 1)} veces la media del sector en cada medio elegido.` : "Sin mínimo: un medio puede quedarse a cero.";
+  document.getElementById("fmaxBox").classList.toggle("oculto", ST.maxModo !== "fac");
+  document.getElementById("fminBox").classList.toggle("oculto", ST.minModo !== "fac");
+  document.getElementById("fmaxT").textContent = ST.maxModo === "obs"
+    ? `Ningún medio pasa de la mayor inversión semanal que ha hecho una marca del sector en él (${MEDIOS.filter(m => ST.act.has(m.medio)).map(m => `${m.medio} ${nf(par(m).xmax || 3 * m.xm)} k€`).join(", ")}). Más allá, las curvas no tienen datos.`
+    : `Hasta ${nf(fac("fmax"), 1)} veces lo que invierte de media ${D.una_marca} del sector en cada medio.`;
+  document.getElementById("fminT").textContent = ST.minModo === "mitad" ? "Cada medio elegido recibe al menos la mitad de lo que le daría el mix habitual del sector. Evita repartos extremos."
+    : ST.minModo === "fac" ? `Al menos ${nf(fac("fmin"), 1)} veces la media del sector en cada medio elegido.` : "Un medio puede quedarse a cero.";
   const kp = document.getElementById("kpis");
   if (!act.length || bw <= 0){ kp.innerHTML = '<div class="aviso" style="grid-column:1/-1">Elige al menos un medio e indica un presupuesto.</div>'; return; }
   const x = optimiza(bw, W, act);
-  if (!x){ kp.innerHTML = `<div class="aviso" style="grid-column:1/-1">Los límites no son compatibles con el presupuesto (${nf(bw)} k€ a la semana): la suma de los máximos de los medios elegidos es ${nf(act.reduce((a, m) => a + limites(m)[1], 0))} k€ y la de los mínimos, ${nf(act.reduce((a, m) => a + limites(m)[0], 0))} k€. Sube la inversión máxima, añade medios, alarga la campaña o baja el mínimo.</div>`; return; }
+  if (!x){ kp.innerHTML = `<div class="aviso" style="grid-column:1/-1">Los límites no son compatibles con el presupuesto (${nf(bw)} k€ a la semana): la suma de los máximos de los medios elegidos es ${nf(act.reduce((a, m) => a + limites(m)[1], 0))} k€ y la de los mínimos, ${nf(act.reduce((a, m) => a + limites(m)[0], 0))} k€. Sube la inversión máxima, añade medios, alarga la campaña o baja el mínimo.</div>`; document.getElementById("tablaNiv").innerHTML = ""; return; }
   const xs = mixSector(bw, act);
   const y = act.map((m, i) => g(m, x[i], W)), ys = act.map((m, i) => g(m, xs[i], W));
   const Y = y.reduce((a, b) => a + b, 0), Ys = ys.reduce((a, b) => a + b, 0);
@@ -344,12 +384,43 @@ function calcula(){
       {label:"Mix recomendado", data:x, backgroundColor:act.map(m => COL[m.medio]), borderRadius:4}]},
     options:{maintainAspectRatio:false, plugins:{legend:{position:"top"}, tooltip:{callbacks:{label:c => `${c.dataset.label}: ${nf(c.raw)} k€/sem.`}}},
       scales:{y:{beginAtZero:true, title:{display:true, text:"k€ por semana"}, grid:{color:"#EEE"}}, x:{grid:{display:false}}}}});
-  const rows = act.map((m, i) => ({m, x:x[i], xs:xs[i], y:y[i], ys:ys[i], marg:g(m, x[i] + 10, W) - y[i], pt:f(m, x[i]) / Math.exp(par(m).A)}));
-  document.getElementById("tabla").innerHTML = `<tr><th>Medio</th><th>k€/sem.</th><th>Total campaña</th><th>% del mix</th><th>Recuerdo (pts)</th><th>% del techo</th><th>Rend. marginal (pts por +10 k€)</th><th>Semanas para el 80 %</th><th>Mix sector (k€/sem.)</th><th>Recuerdo con mix sector</th></tr>` +
-    rows.map(r => `<tr><td><span class="pill" style="background:${COL[r.m.medio]}"></span>${r.m.medio}${r.m.curva === "Débil" ? " (curva débil)" : ""}</td><td>${nf(r.x, 1)}</td><td>${eur(r.x * 1000 * W)}</td><td>${nf(r.x / bw * 100)} %</td><td>${nf(r.y, 2)}</td><td>${nf(r.pt * 100)} %</td><td>${nf(r.marg, 2)}</td><td>${nf(sem80(r.m))}</td><td>${nf(r.xs, 1)}</td><td>${nf(r.ys, 2)}</td></tr>`).join("") +
-    `<tr class="total"><td>Total</td><td>${nf(bw, 1)}</td><td>${eur(P)}</td><td>100 %</td><td>${nf(Y, 2)}</td><td></td><td></td><td></td><td>${nf(bw, 1)}</td><td>${nf(Ys, 2)}</td></tr>`;
+  const rows = act.map((m, i) => { const sa = semAire(m, x[i], W), xa = sa > 0 ? x[i] * W / sa : 0;
+    return {m, x:x[i], xs:xs[i], y:y[i], ys:ys[i], sa, xa, marg:g(m, x[i] + 10, W) - y[i], pt:f(m, xa) / Math.exp(par(m).A)}; });
+  document.getElementById("tabla").innerHTML = `<tr><th>Medio</th><th>k€/sem.</th><th>Total campaña</th><th>% del mix</th><th>Recuerdo (pts)</th><th>% del techo</th><th>Rend. marginal (pts por +10 k€)</th>${ST.flight ? "<th>Semanas en campaña</th><th>k€ por semana en campaña</th>" : ""}<th>Semanas para el 80 %</th><th>Mix sector (k€/sem.)</th><th>Recuerdo con mix sector</th></tr>` +
+    rows.map(r => `<tr><td><span class="pill" style="background:${COL[r.m.medio]}"></span>${r.m.medio}${r.m.curva === "Débil" ? " (curva débil)" : ""}</td><td>${nf(r.x, 1)}</td><td>${eur(r.x * 1000 * W)}</td><td>${nf(r.x / bw * 100)} %</td><td>${nf(r.y, 2)}</td><td>${nf(r.pt * 100)} %</td><td>${nf(r.marg, 2)}</td>${ST.flight ? `<td>${nf(r.sa)} de ${W}</td><td>${nf(r.xa, 1)}</td>` : ""}<td>${nf(sem80(r.m))}</td><td>${nf(r.xs, 1)}</td><td>${nf(r.ys, 2)}</td></tr>`).join("") +
+    `<tr class="total"><td>Total</td><td>${nf(bw, 1)}</td><td>${eur(P)}</td><td>100 %</td><td>${nf(Y, 2)}</td><td></td><td></td>${ST.flight ? "<td></td><td></td>" : ""}<td></td><td>${nf(bw, 1)}</td><td>${nf(Ys, 2)}</td></tr>`;
+  document.getElementById("notaTabla").innerHTML = `Recuerdo: puntos de recuerdo publicitario (IOPE) que aporta cada medio a ${"un" + (D.marca_media.startsWith("banco") ? " " : "a ") + D.marca_media}, de media cada semana de la campaña. k€/sem.: inversión media semanal del medio. Rendimiento marginal: puntos que daría añadir 10 k€ más a la semana en ese medio. `
+    + (ST.flight ? "Semanas en campaña: en cuántas semanas conviene concentrar la inversión del medio y cuánto poner en cada una; es una referencia, no un calendario. " : "")
+    + "Semanas para el 80 %: cuánto tarda el medio en acumular el 80 % de su efecto.";
+  niveles();
   if (document.getElementById("t-simulador").classList.contains("on")) pintaSim();
   if (document.getElementById("t-curvas").classList.contains("on")) pintaCurvas();
+}
+
+// ---------- cuánto invertir para cada nivel de recuerdo
+function niveles(){
+  const {act, W, bw, P, Y} = R, sumHi = act.reduce((a, m) => a + limites(m)[1], 0);
+  const top = Math.min(sumHi * 0.999, Math.max(bw * 3, bw + 1)), K = 36, pts = [];
+  for (let k = 1; k <= K; k++){ const b = top * k / K; const xo = optimiza(b, W, act, 200);
+    const yo = xo ? act.reduce((a, m, i) => a + g(m, xo[i], W), 0) : NaN;
+    const xs = mixSector(b, act), ys = act.reduce((a, m, i) => a + g(m, xs[i], W), 0);
+    pts.push({P:b * W / 1000, yo, ys}); }
+  optimiza(bw, W, act);   // deja ST.bwRef como estaba
+  const ok = pts.filter(p => isFinite(p.yo)), Ymax = Math.max(...ok.map(p => p.yo));
+  const paso = [0.5, 1, 2, 2.5, 5, 10].find(s => Ymax / s <= 8) || 10;
+  const inv = (k, nivel) => { for (let i = 0; i < ok.length; i++){ if (ok[i][k] >= nivel){ const a = ok[i - 1] || {P:0, [k]:0};
+      return a.P + (ok[i].P - a.P) * (nivel - a[k]) / ((ok[i][k] - a[k]) || 1); } } return NaN; };
+  const filas = []; for (let n = paso; n <= Ymax * 0.999; n += paso) filas.push({n, po:inv("yo", n), ps:inv("ys", n)});
+  const M = v => isFinite(v) ? nf(v, v < 10 ? 2 : 1) + " M€" : `más de ${nf(top * W / 1000, 1)} M€`;
+  document.getElementById("nivT").textContent = `Presupuesto de una campaña de ${W} semana${W > 1 ? "s" : ""} con los medios y límites elegidos. Con el mix recomendado, la publicidad aporta más puntos con el mismo dinero; la tabla da el presupuesto necesario para cada nivel.`;
+  document.getElementById("tablaNiv").innerHTML = `<tr><th>Puntos de recuerdo</th><th>Con el mix recomendado</th><th>Con el mix del sector</th><th>Ahorro</th></tr>` +
+    filas.map(r => `<tr><td>${nf(r.n, paso % 1 ? 1 : 0)}</td><td>${M(r.po)}</td><td>${M(r.ps)}</td><td>${isFinite(r.ps) && isFinite(r.po) ? nf((1 - r.po / r.ps) * 100) + " %" : "—"}</td></tr>`).join("");
+  chart("gNiv", {type:"scatter", data:{datasets:[
+      {label:"Mix recomendado", data:ok.map(p => ({x:p.P, y:p.yo})), borderColor:"#6730FB", backgroundColor:"#6730FB", borderWidth:3, pointRadius:0, showLine:true, tension:.3},
+      {label:"Mix del sector", data:pts.map(p => ({x:p.P, y:p.ys})), borderColor:"#FF6600", backgroundColor:"rgba(255,102,0,.12)", borderWidth:2, borderDash:[6, 4], pointRadius:0, showLine:true, tension:.3},
+      {label:"Tu presupuesto", data:[{x:P / 1e6, y:Y}], backgroundColor:"#241F3D", pointRadius:6, showLine:false}]},
+    options:{maintainAspectRatio:false, animation:false, plugins:{legend:{position:"top"}, tooltip:{callbacks:{label:c => `${c.dataset.label}: ${nf(c.raw.x, 2)} M€ → ${nf(c.raw.y, 1)} pts`}}},
+      scales:{x:{type:"linear", min:0, title:{display:true, text:"Presupuesto de la campaña (M€)"}}, y:{beginAtZero:true, title:{display:true, text:"Puntos de recuerdo por semana"}}}}});
 }
 
 function descargar(){
@@ -358,7 +429,10 @@ function descargar(){
   R.act.forEach((m, i) => L.push([m.medio, R.x[i].toFixed(2), Math.round(R.x[i] * 1000 * R.W), (R.x[i] / R.bw * 100).toFixed(1), R.y[i].toFixed(3), R.xs[i].toFixed(2), R.ys[i].toFixed(3)]));
   L.push([]); L.push(["Presupuesto (€)", R.P]); L.push(["Semanas", R.W]); L.push(["Sector", D.sector]); L.push(["Curvas", ST.curva === "panel" ? "Todas las marcas" : SEPARADO]);
   L.push(["ROI mix recomendado (pts por M€)", (R.Y / (R.P / 1e6)).toFixed(2)]); L.push(["ROI mix sector (pts por M€)", (R.Ys / (R.P / 1e6)).toFixed(2)]);
-  L.push(["Inversión máxima (× media sector)", fac("fmax")]); L.push(["Inversión mínima (× media sector)", fac("fmin")]);
+  L.push(["Inversión máxima por medio", ST.maxModo === "obs" ? "La mayor inversión semanal observada" : fac("fmax") + " × media del sector"]);
+  L.push(["Inversión mínima por medio", ST.minModo === "no" ? "Sin mínimo" : ST.minModo === "mitad" ? "Mitad de su peso habitual" : fac("fmin") + " × media del sector"]);
+  L.push(["Concentrar en menos semanas", ST.flight ? "Sí" : "No"]);
+  if (ST.flight){ L.push([]); L.push(["Medio", "Semanas en campaña", "k€ por semana en campaña"]); R.act.forEach((m, i) => { const sa = semAire(m, R.x[i], R.W); L.push([m.medio, sa.toFixed(1), (sa > 0 ? R.x[i] * R.W / sa : 0).toFixed(2)]); }); }
   const csv = "﻿" + L.map(r => r.join(";")).join("\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"})); a.download = `optimizador_notoriedad_${SEC}.csv`; a.click();
 }
@@ -369,7 +443,7 @@ function pintaSim(){
   const {act, W, bw} = R;
   if (!ST.sim || ST.sim.length !== act.length) ST.sim = R.xs.slice();
   const cont = document.getElementById("sliders");
-  const maxS = Math.max(bw * 1.5, ...act.map(m => m.xm * 3));
+  const maxS = Math.max(bw * 1.5, ...act.map(m => limites(m)[1]));
   cont.innerHTML = act.map((m, i) => `<div class="fila-sim"><b><span class="pill" style="background:${COL[m.medio]}"></span>${m.medio}</b>
      <input type="range" min="0" max="${Math.round(maxS)}" step="1" value="${ST.sim[i].toFixed(0)}" data-i="${i}"><output id="o${i}">${nf(ST.sim[i])} k€</output></div>`).join("") +
      `<button class="btn borde" id="simReset" style="margin-top:6px">Volver al mix habitual del sector</button>`;
