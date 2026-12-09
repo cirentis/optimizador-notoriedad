@@ -13,11 +13,10 @@ window.SECTORES.seguros = {
   "Ocaso",
   "Verti",
   "Allianz",
-  "DKV",
-  "Direct Seguros"
+  "DKV"
  ],
  "marca_media": "aseguradora media",
- "marcas_txt": "doce aseguradoras",
+ "marcas_txt": "once aseguradoras",
  "separado": "Aseguradoras por separado",
  "una_marca": "una aseguradora",
  "activos": [
@@ -30,11 +29,12 @@ window.SECTORES.seguros = {
  "limites": [
   "Solo TV tiene curva fiable (R² dentro 0,39). Radio, digital y exterior son débiles (R² dentro entre 0,01 y 0,02): úsalas como orientación.",
   "Exterior: la curva es casi plana (techo 1,5 pts, el 80 % con 1,4 k€ a la semana), así que es casi un aporte fijo si se activa.",
-  "Diarios, revistas y cine no tienen curva: la inversión del sector es mínima."
+  "Diarios, revistas y cine no tienen curva: la inversión del sector es mínima.",
+  "Direct Seguros queda fuera del sector: apenas invierte (0,6 M€ en 15 meses) y su notoriedad es casi toda suelo."
  ],
  "metodo": "suelo p10: notoriedad − percentil 10 = b · inversión con arrastre",
  "periodo": "ene-2025 a mar-2026 (curvas semanales); modelos mensuales ene-2024 a mar-2026",
- "generado": "2026-11-28",
+ "generado": "2026-12-09",
  "medios": [
   {
    "medio": "TV",
@@ -42,8 +42,8 @@ window.SECTORES.seguros = {
    "lam": 0.3,
    "lw": 0.7574180911642515,
    "beta": 0.7182986877064513,
-   "p": 2.207876358196944e-60,
-   "r2w": 0.3859476970485229,
+   "p": 1.689412548823441e-56,
+   "r2w": 0.3910753238606405,
    "inv_sector_M": 69.973093651187,
    "activo": true,
    "panel": {
@@ -74,8 +74,8 @@ window.SECTORES.seguros = {
    "lam": 0.0,
    "lw": 0.0,
    "beta": 1.916359517639546,
-   "p": 1.564182777744313e-12,
-   "r2w": 0.01944335630801425,
+   "p": 1.255500621662252e-11,
+   "r2w": 0.01949727702207229,
    "inv_sector_M": 2.87890885,
    "activo": true,
    "panel": {
@@ -106,8 +106,8 @@ window.SECTORES.seguros = {
    "lam": 0.8,
    "lw": 0.9498087165248207,
    "beta": 0.3556402693789031,
-   "p": 1.618728463291423e-52,
-   "r2w": 0.01464319304423197,
+   "p": 1.352886859629431e-49,
+   "r2w": 0.01486485840828458,
    "inv_sector_M": 28.03867487,
    "activo": true,
    "panel": {
@@ -138,8 +138,8 @@ window.SECTORES.seguros = {
    "lam": 0.8,
    "lw": 0.9498087165248207,
    "beta": 2.1389126194925,
-   "p": 7.286414207722809e-23,
-   "r2w": 0.04756599909131203,
+   "p": 3.785410358436413e-21,
+   "r2w": 0.04779845333990945,
    "inv_sector_M": 0.6429184000000001,
    "activo": false
   },
@@ -149,8 +149,8 @@ window.SECTORES.seguros = {
    "lam": 0.0,
    "lw": 0.0,
    "beta": 3.848074145118298,
-   "p": 3.458206942014818e-08,
-   "r2w": 0.0002434748023024172,
+   "p": 1.191596492402683e-07,
+   "r2w": 0.0002453345244237119,
    "inv_sector_M": 0.9706677200000002,
    "activo": false
   },
@@ -160,8 +160,8 @@ window.SECTORES.seguros = {
    "lam": 0.9,
    "lw": 0.9759792381800543,
    "beta": 0.5372102244968315,
-   "p": 4.15100482593424e-23,
-   "r2w": 0.09069663625622562,
+   "p": 2.282927325138268e-21,
+   "r2w": 0.09112383145432985,
    "inv_sector_M": 0.9474576899999989,
    "activo": false
   },
@@ -170,36 +170,36 @@ window.SECTORES.seguros = {
    "curva": "Débil",
    "lam": 0.6,
    "lw": 0.8888001816734287,
-   "beta": 0.365880174127422,
-   "p": 7.142729328600823e-32,
-   "r2w": 0.008739642875789367,
-   "inv_sector_M": 28.590071000000002,
+   "beta": 0.3660848226668932,
+   "p": 2.256283343744306e-29,
+   "r2w": 0.008769033760054489,
+   "inv_sector_M": 27.962886,
    "activo": true,
    "panel": {
     "B": 6.741490298448021,
-    "A": 1.1225243980525252,
-    "techo": 3.072600889020383,
+    "A": 1.13958836797024,
+    "techo": 3.125481552042328,
     "x80": 30.211450246909845,
-    "xm": 41.865242768726205,
-    "r2": 0.14870150054718012,
-    "n": 673,
+    "xm": 44.16522956812574,
+    "r2": 0.13000089836935247,
+    "n": 629,
     "xmax": 337.074514922401
    },
    "bancos": {
-    "B": 7.564899788097614,
-    "A": 1.3051112892464314,
-    "techo": 3.6880995166827364,
-    "x80": 33.90149409895084,
-    "xm": 43.471639735620535,
-    "r2": 0.06244511437236655,
-    "n": 591,
+    "B": 5.043266525398409,
+    "A": 1.2330698486923255,
+    "techo": 3.431748330600545,
+    "x80": 22.600996065967227,
+    "xm": 46.34612277941961,
+    "r2": 0.023175738610887175,
+    "n": 547,
     "xmax": 504.3266525398409
    },
-   "xm": 41.865242768726205
+   "xm": 44.16522956812574
   }
  ],
- "pres_ref": 2000000.0,
+ "pres_ref": 2200000.0,
  "pres_ref_sem": 12,
- "pres_ref_semanal_k": 168.4,
- "pres_ref_marcas": 12
+ "pres_ref_semanal_k": 182.9,
+ "pres_ref_marcas": 11
 };
