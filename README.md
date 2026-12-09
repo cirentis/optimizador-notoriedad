@@ -1,6 +1,6 @@
 # Optimizador de notoriedad · CIRENTIS
 
-Herramienta web gratuita para repartir un presupuesto entre medios y conseguir el máximo recuerdo publicitario. **Versión 0.7: sectores banca, seguros, automoción, teleco, energía y distribución, modelos con suelo (percentil 10). Máximo por medio = mayor inversión semanal observada, mínimo por defecto la mitad del peso habitual, presupuesto de partida = lo que invierte una marca media del sector en 12 semanas, concentración en semanas de campaña y tabla de inversión necesaria para cada nivel de recuerdo.**
+Herramienta web gratuita para repartir un presupuesto entre medios y conseguir el máximo recuerdo publicitario. **Versión 0.7: sectores banca, seguros, automoción, teleco, energía, distribución y bebidas, modelos con suelo (percentil 10). Máximo por medio = mayor inversión semanal observada, mínimo por defecto la mitad del peso habitual, presupuesto de partida = lo que invierte una marca media del sector en 12 semanas, concentración en semanas de campaña y tabla de inversión necesaria para cada nivel de recuerdo.**
 
 Todo se calcula en el navegador: los datos que se introducen no se envían ni se guardan.
 
@@ -15,12 +15,13 @@ Todo se calcula en el navegador: los datos que se introducen no se envían ni se
 | `datos_teleco.js` | Curvas de respuesta por medio del sector teleco (operadoras) |
 | `datos_energia.js` | Curvas de respuesta por medio del sector energía |
 | `datos_distribucion.js` | Curvas de respuesta por medio del sector distribución y restauración (supermercados, grandes almacenes, comercio online y restauración) |
+| `datos_bebidas.js` | Curvas de respuesta por medio del subsector bebidas (cervezas, refrescos y bebidas energéticas) |
 | `cirentis.png` | El logo (cabecera y pie) |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Icono de la pestaña: curva de respuesta con el punto óptimo |
 
 ## Cómo funciona
 
-- **Una curva por medio:** recuerdo = e^(A − B / inversión semanal sostenida). Se estima con un modelo de panel de las marcas del sector (7 bancos, 11 aseguradoras (sin Direct Seguros, que apenas invierte), 18 marcas de automoción, 9 operadoras de teleco, 8 marcas de energía y 13 de distribución y restauración), con datos de IOPE, InfoAdex y Kantar.
+- **Una curva por medio:** recuerdo = e^(A − B / inversión semanal sostenida). Se estima con un modelo de panel de las marcas del sector (7 bancos, 11 aseguradoras (sin Direct Seguros, que apenas invierte), 18 marcas de automoción, 9 operadoras de teleco, 8 marcas de energía, 13 de distribución y restauración y 17 de bebidas (sin 1906, con notoriedad casi nula)), con datos de IOPE, InfoAdex y Kantar.
 - **Suelo:** cada marca tiene un suelo de recuerdo (percentil 10 de su notoriedad en el medio); la publicidad explica lo que sube por encima.
 - **Curvas fiables por decisión:** TV y radio en energía y TV en distribución tienen un modelo de sector sólido, pero su curva media ajusta mal porque cada marca tiene una curva muy distinta; se dan por fiables.
 - **Curvas débiles:** el efecto es significativo en el sector, pero explica poco de los cambios de cada marca. Son orientativas, pero entran en el cálculo por defecto (como en la presentación); se pueden quitar en el optimizador.
@@ -32,4 +33,4 @@ Todo se calcula en el navegador: los datos que se introducen no se envían ni se
 © CIRENTIS
 
 ## Presupuesto de partida
-Cada sector arranca con lo que invierte una marca media del sector en 12 semanas: inversión total de sus marcas (InfoAdex; TV = GRP × coste por GRP, ene-25 a mar-26) ÷ número de marcas, pasada a semanas y redondeada a 0,1 M€. Banca 4,3 M€, teleco 2,7, automoción 2,5, seguros 2,2, energía 2,4 y distribución 4,0. Lo calcula `opt_presref.py` (o `opt_datos.py` con el `sector.pkl` como quinto argumento) y va en `pres_ref` de cada `datos_<sector>.js`. Al cambiar de sector se carga la referencia del nuevo sector.
+Cada sector arranca con lo que invierte una marca media del sector en 12 semanas: inversión total de sus marcas (InfoAdex; TV = GRP × coste por GRP, ene-25 a mar-26) ÷ número de marcas, pasada a semanas y redondeada a 0,1 M€. Banca 4,3 M€, teleco 2,7, automoción 2,5, seguros 2,2, energía 2,4, distribución 4,0 y bebidas 0,9. Lo calcula `opt_presref.py` (o `opt_datos.py` con el `sector.pkl` como quinto argumento) y va en `pres_ref` de cada `datos_<sector>.js`. Al cambiar de sector se carga la referencia del nuevo sector.
