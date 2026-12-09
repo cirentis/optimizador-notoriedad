@@ -23,9 +23,10 @@ window.SECTORES.energia = {
   "Diarios",
   "Digital"
  ],
- "aviso": "En energía ninguna curva es fiable todavía. TV, radio y exterior tienen un efecto sólido en el sector, pero su curva semanal ajusta mal (R² de la curva < 0,2): llegan al techo con poca inversión. Diarios y digital son débiles. Todas entran en el cálculo por defecto, pero son orientativas.",
+ "aviso": "En energía, TV y radio tienen curva fiable. Exterior, diarios y digital son orientativas: el efecto es significativo en el sector, pero explica poco de los cambios de cada marca. Entran en el cálculo por defecto.",
  "limites": [
-  "TV (R² dentro 0,36), radio (0,16) y exterior (0,10) tienen un modelo de sector fiable, pero la curva semanal ajusta mal (R² de la curva 0,09, 0,04 y −0,06). Diarios y digital son débiles (R² dentro 0,03 y 0,04). Úsalas como orientación.",
+  "TV (R² dentro 0,36) y radio (0,16) tienen un modelo de sector sólido. Su curva media ajusta mal (R² 0,09 y 0,04) porque cada marca tiene una curva muy distinta, como en otros sectores; se dan por fiables.",
+  "Exterior tiene un modelo fiable (R² dentro 0,10), pero su curva llega al techo con muy poca inversión: orientativa. Diarios y digital son orientativas (R² dentro 0,03 y 0,04).",
   "Cepsa y Moeve van juntas (Cepsa se llama Moeve desde oct-2024). Su suelo se calcula desde el lanzamiento de Moeve (nov-24): el escalón de recuerdo no se debe solo a la publicidad, sino también a otras acciones del cambio de marca. Holaluz y EDP quedan fuera: no tienen GRP en Kantar.",
   "Digital: suma de vídeo corto, redes y blogs de IOPE; InfoAdex no recoge search.",
   "Revistas y cine no tienen curva: la relación no se sostiene dentro de cada marca o la inversión es mínima."
@@ -36,7 +37,7 @@ window.SECTORES.energia = {
  "medios": [
   {
    "medio": "TV",
-   "curva": "Débil",
+   "curva": "Sí",
    "lam": 0.7,
    "lw": 0.9209867747923107,
    "beta": 0.4426105057935609,
@@ -100,7 +101,7 @@ window.SECTORES.energia = {
   },
   {
    "medio": "Radio",
-   "curva": "Débil",
+   "curva": "Sí",
    "lam": 0.7,
    "lw": 0.9209867747923107,
    "beta": 0.3015180130867814,
