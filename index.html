@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Optimizador de notoriedad · CIRENTIS</title>
-<meta name="description" content="Optimizador del mix de medios frente a la notoriedad publicitaria. Sectores banca, seguros, automoción, teleco, energía, distribución y bebidas. CIRENTIS.">
+<meta name="description" content="Optimizador del mix de medios frente a la notoriedad publicitaria. Sectores banca, seguros, automoción, teleco, energía, distribución, bebidas y alimentación. CIRENTIS.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -16,6 +16,7 @@
 <script src="datos_energia.js"></script>
 <script src="datos_distribucion.js"></script>
 <script src="datos_bebidas.js"></script>
+<script src="datos_alimentacion.js"></script>
 <style>
 :root{
   --violeta:#6730FB; --violeta-2:#8A5CFF; --violeta-suave:#F1ECFF; --naranja:#FF6600; --verde:#00BF9E;
@@ -116,7 +117,7 @@ footer .barra{font-size:12.5px;color:var(--gris)}
       <button data-t="curvas">Curvas</button>
       <button data-t="metodo">Método y fuentes</button>
     </nav>
-    <div class="seg segSector hdrSector" title="Sector"><button data-v="banca">Banca</button><button data-v="seguros">Seguros</button><button data-v="automocion">Automoción</button><button data-v="teleco">Teleco</button><button data-v="energia">Energía</button><button data-v="distribucion">Distribución</button><button data-v="bebidas">Bebidas</button></div>
+    <div class="seg segSector hdrSector" title="Sector"><button data-v="banca">Banca</button><button data-v="seguros">Seguros</button><button data-v="automocion">Automoción</button><button data-v="teleco">Teleco</button><button data-v="energia">Energía</button><button data-v="distribucion">Distribución</button><button data-v="bebidas">Bebidas</button><button data-v="alimentacion">Alimentación</button></div>
   </div>
 </header>
 
@@ -126,7 +127,7 @@ footer .barra{font-size:12.5px;color:var(--gris)}
   <div class="hero">
     <h1>¿Cómo repartir el presupuesto entre medios para ganar más notoriedad?</h1>
     <p>El optimizador de CIRENTIS reparte una inversión entre medios para conseguir el máximo recuerdo publicitario. Se apoya en curvas de respuesta estimadas con datos reales de cada sector: banca, seguros, automoción, teleco y energía.</p>
-    <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn claro" onclick="optimizarSector('banca')">Optimizar banca</button><button class="btn claro" onclick="optimizarSector('seguros')">Optimizar seguros</button><button class="btn claro" onclick="optimizarSector('automocion')">Optimizar automoción</button><button class="btn claro" onclick="optimizarSector('teleco')">Optimizar teleco</button><button class="btn claro" onclick="optimizarSector('energia')">Optimizar energía</button><button class="btn claro" onclick="optimizarSector('distribucion')">Optimizar distribución</button><button class="btn claro" onclick="optimizarSector('bebidas')">Optimizar bebidas</button></div>
+    <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn claro" onclick="optimizarSector('banca')">Optimizar banca</button><button class="btn claro" onclick="optimizarSector('seguros')">Optimizar seguros</button><button class="btn claro" onclick="optimizarSector('automocion')">Optimizar automoción</button><button class="btn claro" onclick="optimizarSector('teleco')">Optimizar teleco</button><button class="btn claro" onclick="optimizarSector('energia')">Optimizar energía</button><button class="btn claro" onclick="optimizarSector('distribucion')">Optimizar distribución</button><button class="btn claro" onclick="optimizarSector('bebidas')">Optimizar bebidas</button><button class="btn claro" onclick="optimizarSector('alimentacion')">Optimizar alimentación</button></div>
   </div>
   <div class="rejilla r3">
     <div class="tarjeta borde-v"><div class="paso">1 · Qué hace</div><h3>Reparte el presupuesto</h3><p>Indica el presupuesto y las semanas de campaña (de partida, lo que invierte una marca media del sector en 12 semanas). La herramienta busca el reparto entre medios que da más puntos de recuerdo publicitario, lo compara con el mix habitual del sector y te dice cuánto invertir para cada nivel de recuerdo.</p></div>
